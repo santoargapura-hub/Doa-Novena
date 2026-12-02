@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Novena & Rosario</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f172a"><link rel="apple-touch-icon" href="icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#0f172a;--tx:#f8fafc;--gold:#f59e0b;--gl:rgba(15,23,42,.68);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;min-height:100vh}
+#bg{position:fixed;inset:-10% 0;z-index:-2;transition:background 1s;background:linear-gradient(160deg,hsl(40 60% 18%),hsl(250 40% 8%))}
+#bg2{position:fixed;inset:-10% 0;z-index:-1;background:radial-gradient(circle at 20% 30%,rgba(251,191,36,.18),transparent 12%),radial-gradient(circle at 75% 60%,rgba(251,191,36,.12),transparent 14%),radial-gradient(circle at 50% 85%,rgba(255,255,255,.08),transparent 10%)}
+main{max-width:960px;margin:auto;padding:20px 16px}main.w{max-width:640px}
+h1{font-size:1.5rem;margin:.4em 0}h2{margin:.2em 0;font-size:1.25rem}
+.g{background:var(--gl);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px;margin:12px 0}
+.card{cursor:pointer;transition:transform .6s cubic-bezier(.22,1,.36,1),border-color .4s;border-left:6px solid hsl(var(--h) 80% 55%)}
+.card:hover{transform:translateY(-6px) scale(1.015);border-color:rgba(251,191,36,.6)}
+.card small{display:block;opacity:.7}
+.pills{position:sticky;top:env(safe-area-inset-top,0px);display:flex;gap:6px;overflow-x:auto;padding:8px;background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border-radius:9999px;z-index:5}
+.pills button{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff}
+.pills .on{background:var(--gold);color:#000}.pills .ok::after{content:"✓";font-size:.6em}
+button{font:inherit;cursor:pointer}
+.nav{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 14px}
+.cnt{display:block;margin:18px auto;width:170px;height:170px;border-radius:50%;border:2px solid rgba(251,191,36,.6);background:rgba(245,158,11,.25);backdrop-filter:blur(12px);box-shadow:0 8px 32px rgba(245,158,11,.2);color:#fff;font-size:2.2rem;transition:.2s}
+.cnt:hover{background:rgba(255,255,255,.22);box-shadow:0 0 50px rgba(245,158,11,.6)}.cnt:active{transform:scale(.94)}
+.cnt small{display:block;font-size:.8rem}
+.bar{height:6px;background:rgba(255,255,255,.15);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.txt{white-space:pre-line;font-size:1.1rem;font-family:Georgia,serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tile{cursor:pointer;background:rgba(15,23,42,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
+.tile:hover{transform:translateY(-6px) scale(1.02);border-color:rgba(251,191,36,.6);box-shadow:0 14px 40px hsl(var(--h) 80% 50%/.25)}
+.tile b{font-size:.92rem;line-height:1.3}.tile small{opacity:.65}
+.ico{width:64px;height:64px;flex:none;border-radius:20px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,hsl(var(--h) 70% 55%),hsl(calc(var(--h) + 40) 60% 28%));box-shadow:0 6px 18px hsl(var(--h) 70% 40%/.45)}
+.ico svg{width:34px;height:34px}
+.dots{display:flex;gap:3px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2)}.dots i.f{background:var(--gold)}
+.hero{display:flex;align-items:center;gap:16px;cursor:pointer;transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .3s}.hero:hover{transform:translateY(-4px);border-color:rgba(251,191,36,.6)}.hero .ico{width:72px;height:72px}
+.sec{margin:28px 0 12px;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.hd{display:flex;align-items:center;gap:10px}.hd svg{width:22px;height:22px;color:var(--gold)}
+.th{display:flex;gap:8px}.sw{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.5);padding:0}.sw.a{outline:2px solid currentColor;outline-offset:2px}
+html[data-t=navy]{--bg:#0b1220;--gold:#38bdf8;--gl:rgba(15,23,42,.8)}
+html[data-t=olive]{--bg:#0c1a14;--gold:#d4af37;--gl:rgba(12,30,22,.8)}
+html[data-t=ivory]{--bg:#f6f3ec;--tx:#1f2937;--gold:#8b1e3f;--gl:rgba(255,255,255,.9)}
+html[data-t=navy] #bg{background:radial-gradient(circle at 15% 0%,#1d3a63,#0b1220 65%)!important}
+html[data-t=olive] #bg{background:radial-gradient(circle at 15% 0%,#1f4a36,#0c1a14 65%)!important}
+html[data-t=ivory] #bg{background:linear-gradient(#faf8f3,#efe9dc)!important}
+html[data-t=ivory] #bg2{display:none}
+html[data-t=navy] .cnt,html[data-t=olive] .cnt,html[data-t=ivory] .cnt{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,transparent);box-shadow:0 8px 32px color-mix(in srgb,var(--gold) 25%,transparent)}
+html[data-t] .tile:hover,html[data-t] .hero:hover{border-color:var(--gold)}
+html[data-t=ivory] .g,html[data-t=ivory] .tile{background:rgba(255,255,255,.92);border-color:rgba(0,0,0,.08);box-shadow:0 4px 20px rgba(0,0,0,.06)}
+html[data-t=ivory] .nav{background:#fff;color:#1f2937;border-color:rgba(0,0,0,.15)}
+html[data-t=ivory] .pills{background:rgba(255,255,255,.85)}
+html[data-t=ivory] .pills button{background:rgba(0,0,0,.07);color:#1f2937}
+html[data-t=ivory] .pills .on,html[data-t=ivory] #toast{color:#fff}
+html[data-t=ivory] .cnt{color:#1f2937}
+html[data-t=ivory] textarea,html[data-t=ivory] input{background:#fff;color:#1f2937;border-color:rgba(0,0,0,.2)}
+html[data-t=ivory] .bar{background:rgba(0,0,0,.1)}html[data-t=ivory] .dots i{background:rgba(0,0,0,.15)}html[data-t=ivory] .dots i.f{background:var(--gold)}
+html[data-t=ivory] .sw{border-color:rgba(0,0,0,.3)}
+textarea,input{width:100%;background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px;font:inherit}
+input[type=time]{width:auto}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--gold);color:#000;padding:12px;border-radius:12px;display:none;z-index:9}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="bg"></div><div id="bg2"></div>
+<main id="v"></main><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+const P={ts:["Tanda Salib","Dalam nama Bapa, dan Putra, dan Roh Kudus. Amin."],
+ak:["Aku Percaya","Aku percaya akan Allah, Bapa yang mahakuasa, pencipta langit dan bumi; dan akan Yesus Kristus, Putra-Nya yang tunggal, Tuhan kita, yang dikandung dari Roh Kudus, dilahirkan oleh Perawan Maria; yang menderita sengsara dalam pemerintahan Pontius Pilatus disalibkan, wafat, dan dimakamkan; yang turun ke tempat penantian, pada hari ketiga bangkit dari antara orang mati; yang naik ke surga, duduk di sebelah kanan Allah Bapa yang mahakuasa; dari situ Ia akan datang mengadili orang yang hidup dan yang mati. Aku percaya akan Roh Kudus, Gereja Katolik yang kudus, persekutuan para kudus, pengampunan dosa, kebangkitan badan, kehidupan kekal. Amin."],
+bk:["Bapa Kami","Bapa kami yang ada di surga, dimuliakanlah nama-Mu, datanglah kerajaan-Mu, jadilah kehendak-Mu di atas bumi seperti di dalam surga. Berilah kami rezeki pada hari ini dan ampunilah kesalahan kami, seperti kami pun mengampuni yang bersalah kepada kami; dan janganlah masukkan kami ke dalam pencobaan, tetapi bebaskanlah kami dari yang jahat. Amin."],
+sm:["Salam Maria","Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, Bunda Allah, doakanlah kami yang berdosa ini, sekarang dan waktu kami mati. Amin."],
+kem:["Kemuliaan","Kemuliaan kepada Bapa dan Putra dan Roh Kudus, seperti pada permulaan, sekarang, selalu, dan sepanjang segala abad. Amin."],
+fat:["Doa Fatima","Ya Yesus yang baik, ampunilah dosa-dosa kami. Selamatkanlah kami dari api neraka, dan hantarlah jiwa-jiwa ke surga, terlebih jiwa-jiwa yang sangat membutuhkan kerahiman-Mu. Amin."],
+ratu:["Salam, Ya Ratu","Salam, Ya Ratu, Bunda yang berbelas kasih, hidup, hiburan, dan harapan kami. Kami semua memanjatkan permohonan kepada-Mu. Kami amat susah, mengeluh, mengesah dalam lembah duka ini. Ya Ibunda, ya pelindung kami, limpahkanlah kasih sayang-Mu yang besar kepada kami. Dan Yesus, Putra-Mu yang terpuji itu, semoga Kautunjukkan kepada kami. O Ratu, o Ibu, o Maria Bunda Kristus."]};
+const D="ts read core bk sm kem ts";
+const N=[
+{id:"77",t:"Novena 77x Bapa Kami",h:40,s:"ts !0 ak read intent bk*77 kem core ts",e:[["Seruan Tobat","Tuhan kasihanilah kami,\nKristus kasihanilah kami,\nTuhan kasihanilah kami,\nKristus dengarkanlah doa kami,\nKristus kabulkanlah doa kami."]],r:"Matius 18:21-22",rd:"“Tuhan, sampai berapa kali aku harus mengampuni saudaraku jika ia berbuat dosa terhadap aku? Sampai tujuh kali?” Yesus berkata: “Bukan sampai tujuh kali, melainkan sampai tujuh puluh kali tujuh kali.”",c:"Ya Bapa yang penuh belas kasih, melalui doa yang diajarkan sendiri oleh Putra-Mu terkasih, kami menyerahkan seluruh pergumulan hidup kami ke dalam tangan penyelenggaraan-Mu. Terjadilah kehendak-Mu atas hidup kami, kini dan sepanjang masa. Amin."},
+{id:"3sm",t:"Novena Tiga Salam Maria",h:205,s:"ts read core !0*3 ts",e:[["Salam Maria + seruan","Daraskan Salam Maria, lalu ucapkan: Maria Bunda yang baik hati, jauhkanlah aku dari dosa berat."]],r:"Lukas 1:46-49",rd:"Jiwaku memuliakan Tuhan, dan hatiku bergembira karena Allah, Juruselamatku, sebab Ia telah memperhatikan kerendahan hamba-Nya.",c:"Bunda Maria, Perawan yang berkuasa, bagimu tiada sesuatu yang mustahil karena kuasa yang dianugerahkan oleh Tuhan Yang Mahakuasa kepadamu. Dengan sangat aku mohon pertolonganmu dalam kesulitanku ini, janganlah kiranya engkau meninggalkan daku. (Sebutkan permohonan)"},
+{id:"rk",t:"Novena Roh Kudus",h:20,s:"ts !0 read core bk sm kem*7 ts",e:[["Madah","Datanglah, Ya Roh Pencipta."]],r:"Kisah Para Rasul 2:3-4",rd:"Dan tampaklah kepada mereka lidah-lidah seperti nyala api yang bertebaran dan hinggap pada mereka masing-masing. Maka penuhlah mereka dengan Roh Kudus.",c:"Datanglah, Ya Roh Kudus, penuhilah hati umat-Mu dan nyalakanlah di dalamnya api cinta-Mu. Utuslah Roh-Mu maka segala sesuatu akan diciptakan lagi, dan Engkau akan membaharui muka bumi. Anugerahkanlah kami karunia kebijaksanaan, pengertian, nasihat, keperkasaan, pengenalan akan Allah, kesalehan, dan rasa takut akan Tuhan. Amin."},
+{id:"bpa",t:"Novena Bunda Penolong Abadi",h:45,s:"ts read core intent sm*3 ts",r:"Yohanes 19:26-27",rd:"Ketika Yesus melihat ibu-Nya dan murid yang dikasihi-Nya di sampingnya, berkatalah Ia kepada ibu-Nya: “Ibu, inilah, anakmu!” Kemudian kata-Nya kepada murid-murid-Nya: “Inilah ibumu!”",c:"O Bunda Penolong Abadi, dengan penuh kepercayaan aku berlutut di hadapan gambar kudusmu. Engkau adalah Bunda Yesus dan Bundaku. Pandanglah aku yang sedang memikul beban berat ini. Ulurkanlah tanganmu yang penuh kasih untuk menolongku dalam setiap kesesakan, dan hantarkanlah permohonanku kepada Putra-Mu, Yesus Kristus. Amin."},
+{id:"hk",t:"Novena Hati Kudus Yesus",h:355,s:"ts read core bk sm kem !0*3 ts",e:[["Seruan","Hati Kudus Yesus, aku percaya akan kasih-Mu kepadaku."]],r:"Matius 11:28-29",rd:"Marilah kepada-Ku, semua yang letih lesu dan berbeban berat, Aku akan memberi kelegaan kepadamu. Pikullah kuk yang Kupasang dan belajarlah pada-Ku, karena Aku lemah lembut dan rendah hati.",c:"Ya Yesus, Engkau telah bersabda: “Mintalah maka akan diberikan kepadamu; carilah maka kamu akan mendapat; ketuklah maka pintu akan dibukakan bagimu.” Dengan perantaraan Hati Maria yang Tak Bernoda, aku mengetuk, aku mencari, dan aku memohon agar doaku ini dikabulkan. Hati Kudus Yesus, aku berharap sepenuhnya kepada-Mu. Amin."},
+{id:"praha",t:"Novena Kanak-Kanak Yesus dari Praha",h:230,s:"ts read core bk sm kem !0 ts",e:[["Seruan","Kanak-Kanak Yesus yang penuh kuasa, berkatilah dan dengarkanlah doaku."]],r:"Yesaya 9:6",rd:"Sebab seorang anak telah lahir untuk kita, seorang putera telah diberikan untuk kita; lambang pemerintahan ada di atas bahunya, dan namanya disebutkan orang: Penasihat Ajaib, Allah yang Perkasa.",c:"O Kanak-Kanak Yesus, aku berlindung kepada-Mu dan memohon kepada-Mu melalui perantaraan Bunda-Mu yang tersuci, sudilah kiranya menolong aku dalam keperluanku ini. Aku sungguh percaya bahwa Engkau sanggup menolong aku, karena Engkau adalah Allah yang Maharahim. Amin."},
+{id:"kerahiman",t:"Novena Kerahiman Ilahi",h:0,s:"ts read bk sm ak "+"!0 !1*10 ".repeat(5)+"!2*3 ts",e:[["Pada manik Bapa Kami","Bapa yang Kekal, kupersembahkan kepada-Mu Tubuh dan Darah, Jiwa dan Ke-Allahan Putra-Mu yang terkasih, Tuhan kami Yesus Kristus, sebagai pendamaian untuk dosa kami dan dosa seluruh dunia."],["Pada manik Salam Maria","Demi sengsara Yesus yang pedih, tunjukkanlah belas kasih-Mu kepada kami dan seluruh dunia."],["Penutup","Allah yang Kudus, Kudus dan Berkuasa, Kudus dan Kekal, kasihanilah kami dan seluruh dunia."]],r:"Yohanes 20:21-23",rd:"Yesus berkata kepada mereka: “Damai sejahtera bagi kamu! Sama seperti Bapa mengutus Aku, demikian juga sekarang Aku mengutus kamu.” Intensi khusus tiap hari mengikuti Buku Harian St. Faustina."},
+{id:"mikael",t:"Novena St. Mikael Malaikat Agung",h:215,s:"ts read core bk sm*3 kem ts",r:"Wahyu 12:7-8",rd:"Maka timbullah peperangan di surga. Mikhael dan malaikat-malaikatnya berperang melawan naga itu, dan naga itu dibantu oleh malaikat-malaikatnya, tetapi mereka tidak dapat bertahan.",c:"Santo Mikael Malaikat Agung, belalah kami dalam pertempuran. Jadilah pelindung kami melawan kejahatan dan jerat-jerat setan. Kami mohon dengan rendah hati agar Allah menaklukkannya, dan engkau, panglima bala tentara surga, dengan kuasa Ilahi, usirlah ke dalam neraka setan dan semua roh jahat yang berkeliaran di seluruh dunia yang hendak membinasakan jiwa-jiwa. Amin."},
+{id:"medali",t:"Novena Medali Wasiat",h:200,s:"ts read core !0*3 ts",e:[["Seruan","O Maria yang dikandung tanpa noda, doakanlah kami yang berlindung kepadamu."]],r:"Kejadian 3:15",rd:"Aku akan mengadakan permusuhan antara engkau dan perempuan ini, antara keturunanmu dan keturunannya; keturunannya akan meremukkan kepalamu.",c:"O Perawan Maria yang Tak Bernoda, Bunda Tuhan kami Yesus Kristus dan Bunda kami, dengan penuh keyakinan akan perantaraanmu yang berkuasa dan tak pernah gagal, yang begitu sering dinyatakan melalui Medali Wasiat, kami anak-anakmu yang penuh kasih dan kepercayaan memohon kepadamu untuk memperolehkan bagi kami rahmat dan karunia yang kami minta dalam novena ini. Amin."},
+{id:"yudas",t:"Novena Santo Yudas Tadeus",h:30,s:D,r:"Yudas 1:20-21",rd:"Akan tetapi kamu, saudara-saudaraku yang kekasih, bangunlah dirimu sendiri di atas dasar imanmu yang paling suci dan berdoalah dalam Roh Kudus. Peliharalah dirimu demikian dalam kasih Allah.",c:"Rasul yang amat suci, Santo Yudas Tadeus, hamba dan sahabat Yesus yang setia, Gereja menghormati dan memohon kepadamu secara universal sebagai pelindung dalam perkara-perkara yang sulit dan hampir putus asa. Doakanlah aku yang sedang berada dalam kesesakan ini. Gunakanlah hak istimewa yang diberikan kepadamu untuk membawa pertolongan nyata dan segera di mana pertolongan hampir tidak diharapkan lagi. Amin."},
+{id:"yosef",t:"Novena Santo Yosef",h:28,s:D,r:"Matius 1:24",rd:"Sesudah bangun dari tidurnya, Yusuf berbuat seperti yang diperintahkan malaikat Tuhan itu kepadanya dan mengambil Maria sebagai isterinya.",c:"O Santo Yosef yang mulia, penjaga Yesus dan mempelai murni Perawan Maria, kepadamu Allah mempercayakan Putra-Nya yang tunggal. Dampingilah kami dalam pekerjaan dan perjuangan hidup sehari-hari. Lindungilah keluarga kami dari segala bahaya, dan perolehkanlah bagi kami rahmat untuk hidup kudus dan meninggal dalam damai Tuhan. Amin."},
+{id:"peregrinus",t:"Novena Santo Peregrinus",h:130,s:D,r:"Yakobus 5:14-15",rd:"Kalau ada seorang di antara kamu yang sakit, baiklah ia memanggil para penatua jemaat, supaya mereka mendoakan dia... Dan doa yang lahir dari iman akan menyelamatkan orang sakit itu.",c:"O Santo Peregrinus yang agung, engkau telah disebut “Yang Perkasa” dan “Pekerja Mukjizat” karena mukjizat-mukjizat yang engkau peroleh dari Allah bagi mereka yang berlindung kepadamu. Engkau sendiri pernah menderita penyakit kanker yang mengerikan namun disembuhkan secara ajaib oleh Yesus yang turun dari salib. Sudilah mendoakan kesembuhan bagi hamba-Mu yang sakit ini. Amin."},
+{id:"theresia",t:"Novena St. Theresia dari Kanak-Kanak Yesus",h:340,s:"ts read core kem*24 ts",r:"Matius 18:3",rd:"Aku berkata kepadamu, sesungguhnya jika kamu tidak bertobat dan menjadi seperti anak kecil ini, kamu tidak akan masuk ke dalam Kerajaan Sorga.",c:"O Santa Theresia dari Kanak-Kanak Yesus, yang telah berjanji akan menghujankan mawar rahmat dari surga setelah kematianmu, pandanglah dengan penuh kasih kami yang percaya kepadamu. Petiklah sekuntum mawar dari taman surgawi dan kirimkanlah kepada kami sebagai tanda bahwa doa kami telah didengarkan oleh Tuhan. Amin."},
+{id:"antonius",t:"Novena Santo Antonius dari Padua",h:25,s:D,r:"Lukas 15:8-9",rd:"Atau perempuan manakah yang mempunyai sepuluh dirham, dan jika ia kehilangan satu di antaranya, tidak menyalakan pelita dan menyapu rumah serta mencarinya dengan cermat sampai ia menjumpainya?",c:"Santo Antonius yang terberkati, sahabat lembut Kanak-Kanak Yesus, engkau telah dianugerahi kuasa untuk menolong menemukan kembali barang-barang yang hilang, kedamaian batin, maupun iman yang pudar. Bantulah aku dalam keperluanku ini dan bimbinglah aku agar selalu setia mencari Kerajaan Allah di atas segalanya. Amin."},
+{id:"natal",t:"Novena Natal (St. Andreas)",h:220,s:"ts read core*15 ts",r:"Lukas 2:10-11",rd:"Jangan takut, sebab sesungguhnya aku memberitakan kepadamu kesukaan besar untuk seluruh bangsa: Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud. (Versi 16–24 Des: cukup 1x sehari, lewati dengan tombol Lanjut.)",c:"Terpujilah dan dimuliakanlah saat dan jam di mana Putra Allah lahir dari Perawan Maria yang murni di Betlehem pada tengah malam yang dingin. Pada saat dan jam itu, ya Allahku, sudilah kiranya mendengarkan doaku dan mengabulkan permohonanku, demi jasa Juruselamat kami Yesus Kristus dan Bunda-Nya yang tersuci. Amin."},
+{id:"arwah",t:"Novena Arwah",h:260,s:"ts read core !0 bk sm ts",e:[["Requiem Aeternam","Berilah mereka istirahat kekal ya Tuhan, dan sinarilah mereka dengan cahaya abadi. Semoga mereka beristirahat dalam damai."]],r:"Yohanes 11:25-26",rd:"Akulah kebangkitan dan hidup; barangsiapa percaya kepada-Ku, ia akan hidup walaupun ia sudah mati, dan setiap orang yang hidup dan yang percaya kepada-Ku, tidak akan mati selama-lamanya.",c:"Ya Tuhan yang Maharahim, pandanglah dengan belas kasih jiwa-jiwa saudara kami yang telah berpulang, khususnya jiwa [sebutkan nama]. Bebaskanlah mereka dari segala siksa api penyucian dan hantarlah mereka masuk ke dalam terang dan damai abadi di surga. Berilah mereka istirahat kekal ya Tuhan, dan sinarilah mereka dengan cahaya abadi. Semoga mereka beristirahat dalam damai. Amin."}];
+const G=[["Gembira","Senin & Sabtu",[["Maria menerima kabar gembira dari Malaikat Gabriel","Lukas 1:26-38","Jadilah padaku menurut perkataanmu itu."],["Maria mengunjungi Elisabet","Lukas 1:39-45","Diberkatilah engkau di antara semua perempuan."],["Yesus dilahirkan di Betlehem","Lukas 2:1-7","Dibaringkan-Nya di dalam palungan."],["Yesus dipersembahkan dalam Bait Allah","Lukas 2:22-35","Mataku telah melihat keselamatan yang dari pada-Mu."],["Yesus diketemukan dalam Bait Allah","Lukas 2:41-50","Aku harus berada di dalam rumah Bapa-Ku."]]],
+["Sedih","Selasa & Jumat",[["Yesus berdoa dalam sakratul maut","Matius 26:36-46","Janganlah seperti yang Kukehendaki, melainkan seperti yang Engkau kehendaki."],["Yesus didera","Yohanes 19:1","Pilatus mengambil Yesus dan menyuruh menyesah Dia."],["Yesus dimahkotai duri","Matius 27:27-31","Mereka menganyam sebuah mahkota duri."],["Yesus memanggul salib ke Kalvari","Yohanes 19:16-17","Sambil memikul salib-Nya Ia pergi ke Golgota."],["Yesus wafat di salib","Lukas 23:44-49","Ya Bapa, ke dalam tangan-Mu Kuserahkan nyawa-Ku."]]],
+["Mulia","Rabu & Minggu",[["Yesus bangkit dari antara orang mati","Lukas 24:1-8","Ia tidak ada di sini, Ia telah bangkit."],["Yesus naik ke surga","Kisah Para Rasul 1:9-11","Awan menutup-Nya dari pandangan mereka."],["Roh Kudus turun atas para Rasul","Kisah Para Rasul 2:1-4","Penuhlah mereka dengan Roh Kudus."],["Maria diangkat ke surga","Wahyu 12:1","Seorang perempuan berselubungkan matahari."],["Maria dimahkotai di surga","Wahyu 12:1 / Kidung Agung 6:10","Siapakah dia yang muncul laksana fajar merekah?"]]],
+["Terang","Kamis",[["Yesus dibaptis di Sungai Yordan","Matius 3:13-17","Inilah Anak-Ku yang Kukasihi."],["Yesus menyatakan diri di Kana","Yohanes 2:1-11","Apa yang dikatakan kepadamu, buatlah itu!"],["Yesus memberitakan Kerajaan Allah","Markus 1:14-15","Bertobatlah dan percayalah kepada Injil!"],["Yesus menampakkan kemuliaan-Nya","Matius 17:1-8","Wajah-Nya bercahaya seperti matahari."],["Yesus menetapkan Ekaristi","Matius 26:26-29","Ambillah, makanlah, inilah tubuh-Ku."]]]];
+const IC={'77':'<circle cx="12" cy="12" r="9"/><text x="12" y="15.5" font-size="8.5" text-anchor="middle" fill="currentColor" stroke="none" font-weight="700">77</text>',
+'3sm':'<circle cx="5.5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="18.5" cy="12" r="2.2"/><path d="M12 3v4M10.5 5h3"/>',
+rk:'<path d="M12 3c3 4 5 6 5 10a5 5 0 0 1-10 0c0-2 1-3 2-5 1 2 2 2 3-5z"/>',
+bpa:'<circle cx="12" cy="7" r="3"/><path d="M5 21c0-6 3-9 7-9s7 3 7 9"/>',
+hk:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/><path d="M12 8v6M9.5 11h5"/>',
+praha:'<path d="M4 18h16l1-10-5 4-4-6-4 6-5-4z"/>',
+kerahiman:'<circle cx="12" cy="12" r="2.5"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3 3M15.4 15.4l3 3M18.4 5.6l-3 3M8.6 15.4l-3 3"/>',
+mikael:'<path d="M12 2v15M8 17h8M12 17v5"/>',
+medali:'<ellipse cx="12" cy="12" rx="6" ry="9"/><path d="M12 8v8M9 11h6"/>',
+yudas:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
+yosef:'<path d="M3 10l9-6 9 6v10H3z"/><path d="M10 20v-6h4v6"/>',
+peregrinus:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+theresia:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="9.5"/>',
+antonius:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/>',
+natal:'<path d="M12 2l1.8 6.2H20l-5 3.8 2 6.5-5-4-5 4 2-6.5-5-3.8h6.2z"/>',
+arwah:'<path d="M9.5 10h5v11h-5z"/><path d="M12 3c2 2 2 4 0 6-2-2-2-4 0-6z"/>',
+ros:'<circle cx="12" cy="10" r="7" stroke-dasharray="0.1 3.1" stroke-width="2.4"/><path d="M12 17v5M9.5 19.5h5"/>'};
+const ic=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${IC[id]||IC.ros}</svg>`;
+const $=s=>document.querySelector(s);
+let S={done:{},rem:{},int:{},fired:{}};try{Object.assign(S,JSON.parse(localStorage.nv||'{}'))}catch(e){}
+const save=()=>{try{localStorage.nv=JSON.stringify(S)}catch(e){}};
+let cur=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',4500)}
+function build(n,day){const o=[];n.s.split(' ').filter(Boolean).forEach(k=>{let c=1;if(k.includes('*')){[k,c]=k.split('*');c=+c}
+if(k=='read')o.push({t:"Bacaan Kitab Suci",x:n.r+"\n"+n.rd,n:1});
+else if(k=='core')o.push({t:"Doa Inti",x:n.c,n:c});
+else if(k=='intent')o.push({t:"Ujud Khusus",x:"Tuliskan ujud/permohonan Anda:",n:1,k:'intent'});
+else if(k[0]=='!'){const e=n.e[+k[1]];o.push({t:e[0],x:e[1],n:c})}
+else o.push({t:P[k][0],x:P[k][1],n:c})});return o}
+function rosary(g){const o=[];['ts','ak','kem','bk'].forEach(k=>o.push({t:P[k][0],x:P[k][1],n:1}));
+o.push({t:"3 Salam Maria",x:"Untuk menghormati Maria sebagai Putri Allah Bapa, Bunda Allah Putra, dan Mempelai Roh Kudus.\n\n"+P.sm[1],n:3},{t:P.kem[0],x:P.kem[1],n:1});
+G[g][2].forEach((m,i)=>{const d=`Peristiwa ${G[g][0]} ke-${i+1}`;o.push({t:d+": "+m[0],x:m[1]+"\n“"+m[2]+"”\nUcapkan ujud, lalu lanjut.",n:1},{t:d+" · Bapa Kami",x:P.bk[1],n:1},{t:d+" · Salam Maria",x:P.sm[1],n:10},{t:d+" · Kemuliaan",x:P.kem[1],n:1},{t:d+" · Doa Fatima",x:P.fat[1],n:1})});
+o.push({t:P.ratu[0],x:P.ratu[1],n:1},{t:"Doa Penutup Rosario",x:"Daraskan doa penutup Rosario.",n:1},{t:P.ts[0],x:P.ts[1],n:1});return o}
+function home(){cur=null;$('#v').className='';$('#bg').style.background='';const w=new Date().getDay(),gi=[2,0,1,2,3,1,0][w];
+$('#v').innerHTML=`<div class=row><h1 style="margin:0">Novena & Rosario</h1><div class=th>${[['','#f59e0b'],['navy','#38bdf8'],['olive','#d4af37'],['ivory','#8b1e3f']].map(([k,c])=>`<button class="sw ${(S.th||'')==k?'a':''}" style="background:${c}" aria-label="Tema ${k||'emas'}" onclick="setTh('${k}')"></button>`).join('')}</div></div><p style="opacity:.7;margin:0 0 16px">Berdoa dengan tenang, satu tahap demi satu tahap.</p>
+<div class="g hero" style="--h:40" onclick="openR(${gi})"><div class=ico>${ic('ros')}</div><div><b>Doa Rosario</b><small style="display:block;opacity:.7">Hari ini: Peristiwa ${G[gi][0]} · ${G[gi][1]}</small></div></div>
+<div class="row">${G.map((g,i)=>`<button class=nav onclick="openR(${i})">${g[0]}</button>`).join('')}</div>
+<div class=sec>16 Doa Novena</div><div class=grid>`+N.map(n=>{const dn=S.done[n.id]||[],d=dn.length,r=S.rem[n.id];return `<div class=tile style="--h:${n.h}" onclick="openN('${n.id}',${Math.min(d+1,9)})"><div class=ico>${ic(n.id)}</div><b>${n.t.replace('Novena ','')}</b><div class=dots>${[1,2,3,4,5,6,7,8,9].map(k=>`<i class="${dn.includes(k)?'f':''}"></i>`).join('')}</div><small>${d}/9 hari${r&&r.on?' · ⏰ '+r.t:''}</small></div>`}).join('')+'</div>'}
+function openR(g){cur={r:1,t:"Doa Rosario · "+G[g][0],steps:rosary(g),i:0,c:0,h:40};view()}
+function openN(id,day){const n=N.find(x=>x.id==id);cur={n,id,t:n.t,day,steps:build(n),i:0,c:0,h:n.h};view()}
+function view(){$('#v').className='w';const s=cur.steps[cur.i],pct=Math.round(cur.i/cur.steps.length*100),n=cur.n;
+$('#bg').style.background=`linear-gradient(160deg,hsl(${cur.h} 60% 20%),hsl(${cur.h+40} 50% 7%))`;
+const rem=n?S.rem[cur.id]||{t:"05:00",on:false}:null;
+$('#v').innerHTML=`<div class=row><button class=nav onclick=home()>← Beranda</button><b class=hd>${ic(cur.id)} ${cur.t}</b></div>
+${n?`<div class=pills>${[1,2,3,4,5,6,7,8,9].map(d=>`<button class="${d==cur.day?'on':''} ${(S.done[cur.id]||[]).includes(d)?'ok':''}" onclick="openN('${cur.id}',${d})">${d}</button>`).join('')}</div>`:''}
+<div class=g><div class=bar><i style="width:${pct}%"></i></div><small>Tahap ${cur.i+1} dari ${cur.steps.length}${n?' · Hari ke-'+cur.day:''}</small>
+<h2>${s.t}</h2><div class=txt>${s.x}</div>${s.k=='intent'?`<textarea id=int rows=3 oninput="S.int[cur.id]=this.value;save()">${S.int[cur.id]||''}</textarea>`:''}
+<button class=cnt id=cb onclick=tap()>${s.n>1?`<span id=cn>${cur.c}</span> / ${s.n}<small>ketuk setiap doa</small>`:`Amin<small>ketuk untuk lanjut</small>`}</button>
+<div class=row><button class=nav onclick=go(-1)>‹ Sebelumnya</button><button class=nav onclick=go(1)>Lewati ›</button></div></div>
+${n?`<div class=g><b>⏰ Pengingat novena</b><p style="margin:.3em 0;font-size:.9rem">Notifikasi muncul 3x: 5, 3, dan 1 menit sebelum jam doa, berisi hari ke berapa.</p><div class=row><input type=time id=rt value="${rem.t}" style="width:auto"><button class=nav onclick=setRem(${!rem.on})>${rem.on?'Matikan':'Aktifkan'}</button><button class=nav onclick=notify('${cur.id}',5,1)>Tes</button></div></div>`:''}`;scrollTo(0,0)}
+function tap(){const s=cur.steps[cur.i];cur.c++;navigator.vibrate&&navigator.vibrate(15);
+if(cur.c>=s.n){go(1)}else{$('#cn').textContent=cur.c}}
+function go(d){const L=cur.steps.length;cur.c=0;cur.i+=d;if(cur.i<0)cur.i=0;
+if(cur.i>=L){if(cur.n){const a=S.done[cur.id]=S.done[cur.id]||[];if(!a.includes(cur.day))a.push(cur.day);save();syncRem(cur.id)}
+$('#v').innerHTML=`<div class=g style="text-align:center"><h2>Amin 🙏</h2><p>${cur.n?'Hari ke-'+cur.day+' selesai.':'Rosario selesai.'}</p>${cur.n&&cur.day<9?`<button class=nav onclick="openN('${cur.id}',${cur.day+1})">Lanjut ke hari ke-${cur.day+1}</button> `:''}<button class=nav onclick=home()>Beranda</button></div>`;return}view()}
+const OFF=[5,3,1];
+const nextDay=id=>{const d=S.done[id]||[];for(let k=1;k<=9;k++)if(!d.includes(k))return k;return 9};
+const hhmm=(t,m)=>{const[h,mi]=t.split(':');const d=new Date();d.setHours(+h,mi-m,0,0);return d.toTimeString().slice(0,5)};
+const sb=(window.supabase&&typeof SUPABASE_URL!='undefined'&&SUPABASE_URL)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+async function uid(){let{data:{session}}=await sb.auth.getSession();if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}return session.user.id}
+const b64=s=>{const r=atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+async function subscribe(){const reg=await navigator.serviceWorker.ready;return (await reg.pushManager.getSubscription())||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID_PUBLIC_KEY)})}
+async function syncRem(id){const r=S.rem[id];if(!r||!r.push||!sb)return;
+try{const u=await uid(),sub=await subscribe();
+const e=await sb.from('reminders').upsert({user_id:u,novena_id:id,title:N.find(x=>x.id==id).t,remind_time:r.t,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,current_day:nextDay(id),active:r.on,subscription:sub.toJSON(),updated_at:new Date().toISOString()},{onConflict:'user_id,novena_id'});
+if(e.error)throw e.error}catch(e){toast('Sinkron pengingat gagal: '+e.message)}}
+async function setRem(on){const t=$('#rt').value,can='Notification' in window;
+if(on&&can&&Notification.permission!='granted')await Notification.requestPermission();
+const ok=can&&Notification.permission=='granted';
+if(on&&!ok)toast('Izin notifikasi belum diberikan. Aktifkan lewat pengaturan browser/ponsel.');
+const push=!!(sb&&ok&&'PushManager' in window&&typeof VAPID_PUBLIC_KEY!='undefined'&&VAPID_PUBLIC_KEY);
+S.rem[cur.id]={t,on,push};save();await syncRem(cur.id);view();
+if(ok)toast(on?`Pengingat aktif untuk ${t}. Notifikasi pukul ${OFF.map(m=>hhmm(t,m)).join(', ')}.`:'Pengingat dimatikan.')}
+function notify(id,m,test){const n=N.find(x=>x.id==id),r=S.rem[id]||{t:'--:--'},title=`🕯 ${m} menit lagi · ${n.t}`,b=`Novena hari ke-${nextDay(id)} dimulai pukul ${r.t}. Siapkan hati untuk berdoa.`;
+if('Notification' in window&&Notification.permission=='granted'){const o={body:b,tag:`nv-${id}-${m}`,icon:'icons/icon-192.png',badge:'icons/icon-192.png'};
+navigator.serviceWorker.getRegistration().then(g=>g?g.showNotification(title,o):new Notification(title,o)).catch(()=>{})}
+toast((test?'(Tes) ':'')+title+' — '+b)}
+setInterval(()=>{const d=new Date(),hm=d.toTimeString().slice(0,5),k=d.toDateString()+hm;for(const id in S.rem){const r=S.rem[id];if(!r.on||r.push)continue;
+OFF.forEach(m=>{const key=id+m;if(hhmm(r.t,m)==hm&&S.fired[key]!=k){S.fired[key]=k;save();notify(id,m)}})}},10000);
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+addEventListener('scroll',()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;requestAnimationFrame(()=>{$('#bg').style.transform=`translate3d(0,${scrollY*.2}px,0)`;$('#bg2').style.transform=`translate3d(0,${scrollY*.4}px,0)`})},{passive:true});
+function setTh(k){S.th=k;save();document.documentElement.dataset.t=k;home()}
+document.documentElement.dataset.t=S.th||'';
+home();
+</script></body></html>
